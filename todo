@@ -1,0 +1,5 @@
+When stripping values I'm removing row values if the only position of a given grid is a row,
+similar for column
+
+Change it so that... if have only 1 possible value for a cell then remove that value from
+all other positions in the same grid, column or row
