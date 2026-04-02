@@ -33,7 +33,6 @@ def getStartOfRowColForSubGrid(subGridNumber):
   colStart = (subGridNumber-1)%3 * 3
   return rowStart,colStart
 
-
 # Count how many times the numbers appear in the puzzle, each should only appear 9 times
 # when it's solved
 def initTimesUsed(theDict,thePuzzle):
@@ -81,6 +80,9 @@ def showPuzzle(thePuzzle):
       print("|")
   printLine()
 
+# UTILITIES TO GET VALUES
+# ----------------------------------------------------------------
+
 # Helper routine to get the values in a row or column 
 def getValuesInRowOrColumn(thePuzzle, wantRow, rowPos, colPos):
   rtnValues = []
@@ -101,7 +103,8 @@ def getValuesForCol(thePuzzle,colPos):
 def getValuesForRow(thePuzzle,rowPos):
   return getValuesInRowOrColumn(thePuzzle,True,rowPos,0)
 
-# Get the values for the grid passed in (numbered 1-9)
+# Get the values for the grid passed in (numbered 1-9), this is all the values currently
+# used in the grid returned as one list
 def getValuesForGrid(thePuzzle,gridNumber):
   startRow, startCol = getStartOfRowColForSubGrid(gridNumber)
   rtnValues = []
@@ -111,6 +114,13 @@ def getValuesForGrid(thePuzzle,gridNumber):
         rtnValues.append(thePuzzle[startRow+rOffset][startCol+cOffset])
   return rtnValues
 
+# Returns a 3x3 list with each cell containing a list of possible numbers for that grid
+##### NOT DONE YET
+def getPossibleValuesForGrid(thePuzzle,gridNumber):
+  possibilities = {}
+  startRow, startCol = getStartOfRowColForSubGrid(gridNumber)
+  
+
 # Return an array that has the values (1-9) that are not in the list passed in
 def getValuesNotInList(list2Check):
   rtnValues = []
@@ -119,6 +129,9 @@ def getValuesNotInList(list2Check):
       rtnValues.append(theValue)
   return rtnValues
 
+# ----------------------------------------------------------------------------------------
+# MAINLINE Testing
+# ----------------------------------------------------------------------------------------
 if __name__ == "__main__":
   thePuzzle = getPuzzle()
   # thePuzzle = getEmptyPuzzle()
@@ -141,8 +154,14 @@ if __name__ == "__main__":
       print("Grid: {} - {}".format(gridNo,getValuesForGrid(thePuzzle,gridNo)))
 
   # Test getting list of values not in another list
-  if 1 == 1:
+  if 1 == 0:
     colValues = getValuesForCol(thePuzzle,1)
     valuesNotInList = getValuesNotInList(colValues)
     print("Col values: {}".format(colValues))
     print("Values not in list: {}".format(valuesNotInList))
+
+  # Get grid values and list of numbers needed for grid
+  if 1 == 1:
+    grid5Values = getValuesForGrid(thePuzzle, 5)
+    needInGrid = getValuesNotInList(grid5Values)
+    print("Grid: {}, values: {} needed values: {}".format(5,grid5Values,needInGrid))

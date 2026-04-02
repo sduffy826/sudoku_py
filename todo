@@ -3,3 +3,42 @@ similar for column
 
 Change it so that... if have only 1 possible value for a cell then remove that value from
 all other positions in the same grid, column or row
+
+
+
+Possible values for cell:
+  Have all values for the row (rowVals)
+  Have all values for col (colVals)
+  Have all values for grid (gridVals)
+  for potential in range 1,10:
+    if potential not in rowVals and 
+       potential not in colVals and
+       potential not in gridVals:
+      cellPotential.append(potential)
+    
+
+# Get possible values for a given row within the grid
+getGridRowPossibleValues(puzzle,rowNumber,startingColumnOfGrid):
+  rowPossible = {rowNumber: []}
+  for colOffset in range(3):
+    potentialValues = possibleValuesForCell(rowNumber,startingColumnOfGrid+colOffset)
+    for aNum in potentialValues:
+      if aNum not in rowPossible[rowNumber]
+        rowPossible[rowNumber].append(aNum)
+  return rowPossible
+
+getGridRowRestrictions()
+
+
+
+
+
+GridRestrictions:
+  have 3x3 list where each cell is the possible values for that position
+  Look at potential for cell
+    limit <- row,column
+    if potential is in another row of the grid remove row limit
+    if potential is in another column then remove the col limit
+  if limit not null
+    limit[cellNumber][limitType].append(potential)
+        

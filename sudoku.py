@@ -5,6 +5,8 @@ import glob
 import datetime
 import math
 
+import sudokuUtils as utils
+
 DEBUG = True
 DEBUGCP = False  # Debug cellPositionIsGood
 DEBUGPS = False  # Debug possibleSpots
@@ -47,56 +49,6 @@ def initMaster():
             [2,0,0,5,0,0,3,0,0],
             [0,0,1,7,0,3,0,5,0]]
   return puzzle
-
-# U T I L I T Y   F U N C T I O N S
-# ------------------------------------------------------------------------------
-
-# Count how many times the numbers appear in the puzzle, each should only appear 9 times
-# when it's solved
-def initTimesUsed(theDict,thePuzzle):
-  for val2Check in range(1,10):
-    theDict[val2Check] = 0
-    for rdx in range(9):
-      for cdx in range(9):      
-        if thePuzzle[rdx][cdx] == val2Check:
-          theDict[val2Check] = theDict[val2Check] + 1
-        
-# Puzzle solved when all values have been used 9 times
-def isSolved(theDict):
-  for value in range(1,10):
-    if theDict[value] < 9:
-      return False
-  return True
-
-# Print out the dashed line in the matrix
-def printLine():
-  for iter in range(3): 
-    print("|-------", end='')
-  print("|")
-
-# Show the number of times a given number appears in the puzzle
-def showCountInPuzzle(theDict):
-  for theValue in range(1,10):
-    print("Value: {}  Times in puzzle: {}".format(theValue,theDict[theValue]))        
-
-# Show the puzzle passed in
-def showPuzzle(thePuzzle):
-  rowIdx = -1
-
-  for rowIter in range(3):
-    printLine()
-    for tempIdx in range(3):
-      rowIdx = rowIdx + 1
-      
-      for cIdx in range(9):
-        if (cIdx % 3) == 0:
-          print("| ",end="")
-        if thePuzzle[rowIdx][cIdx] == 0:
-          print("  ",end="")
-        else:
-          print("{} ".format(thePuzzle[rowIdx][cIdx]),end="")
-      print("|")
-  printLine()
 
 # M E A T   O F   T H E   S O L U T I O N
 # ------------------------------------------------------------------------------
@@ -198,7 +150,7 @@ def solvePuzzle(theDict,thePuzzle):
       value2Check = value2Check + 1
     else:
       value2Check = 1
-      if isSolved(theDict):
+      if utils.isSolved(theDict):
         print("SOLVED")
         value2Check = 11
       gotNumber = False
@@ -214,18 +166,18 @@ def main():
 
   # thePuzzle = initMaster()
   thePuzzle = initEasy2()
-  showPuzzle(thePuzzle)
+  utils.showPuzzle(thePuzzle)
 
   # Define dictionary that has counts then call routines to calc counts and show starting puzzle.
   cntInPuzzle = {}
-  initTimesUsed(cntInPuzzle,thePuzzle)
-  showCountInPuzzle(cntInPuzzle)
+  utils.initTimesUsed(cntInPuzzle,thePuzzle)
+  utils.showCountInPuzzle(cntInPuzzle)
 
   # numSpots, rowPos, colPos = possibleSpots(thePuzzle,True,0,1)
   # print("numSpots:{}, rowPos:{}, colPos:{}".format(numSpots,rowPos,colPos))
 
   solvePuzzle(cntInPuzzle,thePuzzle)
-  showPuzzle(thePuzzle)
+  utils.showPuzzle(thePuzzle)
 
 if __name__ == "__main__":
   main()

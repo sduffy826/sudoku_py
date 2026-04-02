@@ -1,5 +1,6 @@
 
 import copy
+import sudokuUtils as utils
 
 DEBUG = True
 DEBUGCP = False  # Debug cellPositionIsGood
@@ -268,11 +269,14 @@ def main():
       r, c = getStartOfRowColForSubGrid(gridNumber)
       print("Grid:{}  row/col:({},{})".format(gridNumber,r,c))
 
-  theColIndecies, uniqColValuesForGrid = gridColumnOnly(1,theGrid)
+  utils.showPuzzle(thePuzzle)
+  print("getGridColumnOnly for grid 5")
+  theColIndecies, uniqColValuesForGrid = gridColumnOnly(5,theGrid)
   print(theColIndecies)
   print()
   print(uniqColValuesForGrid)
 
+  print("getSubGridRowColValues")
   for gridNumber in range(1,10):
     getSubGridRowColValues(gridNumber,theGrid)
   dumpGridReadable(theGrid)
