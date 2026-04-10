@@ -31,8 +31,6 @@ getGridRowRestrictions()
 
 
 
-
-
 GridRestrictions:
   have 3x3 list where each cell is the possible values for that position
   Look at potential for cell

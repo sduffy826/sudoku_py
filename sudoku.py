@@ -6,6 +6,7 @@ import datetime
 import math
 
 import sudokuUtils as utils
+import archivedCode as archived
 
 DEBUG = True
 DEBUGCP = False  # Debug cellPositionIsGood
@@ -53,47 +54,7 @@ def initMaster():
 # M E A T   O F   T H E   S O L U T I O N
 # ------------------------------------------------------------------------------
 
-# Return true if the cell position is good for a given 'value', it does this by:
-#   Making sure the position passed in is available to be assigned (contains 0)
-#   Making sure the 'value' doesn't already appear in the row or column
-#   Making sure the 'value' isn't in another position in the 3x3 grid for the position
-def cellPositionIsGood(thePuzzle,row,col,value):
-  if DEBUGCP:
-    print("cellPositionIsGood: {},{} val:{}".format(row,col,value))
 
-  if thePuzzle[row][col] != 0: 
-    return False
-
-  # Check the 'row'
-  for tdx in range(9):
-    if thePuzzle[row][tdx] == value:
-      if DEBUGCP:
-        print("cellPositionIsGood found at: {},{} val:{}".format(row,tdx,thePuzzle[row][tdx]))
-      return False
-  
-  # Check the column 'col'
-  for tdx in range(9):
-    if thePuzzle[tdx][col] == value:
-      if DEBUGCP:
-        print("cellPositionIsGood(2) found at: {},{} val:{}".format(tdx,col,thePuzzle[tdx][col]))
-      return False
-        
-  # Now check that the value isn't already in the grid
-  startRow = (row // 3) * 3
-  startCol = (col // 3) * 3
-  for rdx in range(3):
-    for cdx in range(3):
-      if DEBUGCPG:
-        print("cellPositionIsGood grid check: {},{}".format(startRow+rdx,startCol+cdx,thePuzzle[startRow+rdx][startCol+cdx]))
-      if thePuzzle[startRow+rdx][startCol+cdx] == value:
-        if DEBUGCP:
-          print("cellgodd found in grid: {},{}".format(startRow+rdx,startCol+cdx))
-        return False
-        
-  if DEBUGCP:
-    print("cellPositionIsGood returns true")
-  
-  return True
 
 # Return the number of times the number (value) can be put in the
 # row or column (specified by thePosition)... (i.e. if wanted to check
@@ -106,12 +67,14 @@ def possibleSpots(thePuzzle,checkingRow,thePosition,value):
 
   for idx in range(9):
     if checkingRow:
-      if cellPositionIsGood(thePuzzle,thePosition,idx,value):
+      if utils.cellPositionPossibleForValue(thePuzzle,thePosition,idx,value):
+      # if archived.sudoku_cellPositionIsGood(thePuzzle,thePosition,idx,value):
         saveR    = thePosition
         saveC    = idx
         theCount = theCount + 1
     else:      
-      if cellPositionIsGood(thePuzzle,idx,thePosition,value):
+      if utils.cellPositionPossibleForValue(thePuzzle,idx,thePosition,value):
+      # if archived.sudoku_cellPositionIsGood(thePuzzle,idx,thePosition,value):
         saveR    = idx
         saveC    = thePosition
         theCount = theCount + 1
